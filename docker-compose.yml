@@ -10,6 +10,7 @@ services:
     command: >-
       -u "${SMB_USERNAME:-user};${SMB_PASSWORD:-pass}"
       -s "${SMB_SHARE:-share};/mount;yes;no;no;${SMB_USERNAME:-user}"
+      -g "ntlm auth = yes"
       -p
     healthcheck:
       test:

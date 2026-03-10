@@ -25,7 +25,20 @@ export function normalizeSharePath(input: string | null | undefined): string {
     return normalized === "." ? "/" : normalized;
 }
 
+export function toSmbPath(normalizedPath: string): string {
+    if (normalizedPath === "/") {
+        return "";
+    }
+
+    return normalizedPath.replace(/^\/+/, "");
+}
+
 export function joinSharePath(basePath: string, name: string): string {
-    const joined = path.posix.join(basePath, name);
-    return joined.startsWith("/") ? joined : `/${joined}`;
+    const safeName = name.replace(/^\/+/, "");
+
+    if (!basePath) {
+        return safeName;
+    }
+
+    return path.posix.join(basePath, safeName).replace(/^\/+/, "");
 }

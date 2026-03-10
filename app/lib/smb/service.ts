@@ -1,6 +1,6 @@
 import type SMB2 from "@marsaud/smb2";
 import { createSmbClient } from "@/app/lib/smb/client";
-import { joinSharePath } from "@/app/lib/smb/path";
+import { joinSharePath, toSmbPath } from "@/app/lib/smb/path";
 
 type SmbStats = {
     size?: number;
@@ -40,11 +40,12 @@ function toDirectoryItem(name: string, stats: SmbStats): DirectoryItem {
 
 export async function listDirectory(path: string): Promise<DirectoryItem[]> {
     return withClient(async (client) => {
-        const names = (await client.readdir(path)) as string[];
+        const smbPath = toSmbPath(path);
+        const names = (await client.readdir(smbPath)) as string[];
 
         const items = await Promise.all(
             names.map(async (name) => {
-                const fullPath = joinSharePath(path, name);
+                const fullPath = joinSharePath(smbPath, name);
                 const stats = (await client.stat(fullPath)) as unknown as SmbStats;
                 return toDirectoryItem(name, stats);
             })
