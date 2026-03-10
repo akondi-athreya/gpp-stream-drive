@@ -1,0 +1,23 @@
+services:
+  samba:
+    image: dperson/samba
+    container_name: samba-server
+    ports:
+      - "139:139"
+      - "445:445"
+    volumes:
+      - ./samba-data:/mount
+    command: >-
+      -u "${SMB_USERNAME:-user};${SMB_PASSWORD:-pass}"
+      -s "${SMB_SHARE:-share};/mount;yes;no;no;${SMB_USERNAME:-user}"
+      -p
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "smbclient -L //localhost -U ${SMB_USERNAME:-user}%${SMB_PASSWORD:-pass} -m SMB3 >/dev/null 2>&1 || exit 1"
+        ]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 10s
