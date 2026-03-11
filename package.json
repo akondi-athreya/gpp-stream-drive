@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "node --openssl-legacy-provider ./node_modules/next/dist/bin/next dev",
-    "build": "node --openssl-legacy-provider ./node_modules/next/dist/bin/next build",
+    "build": "next build",
     "start": "node --openssl-legacy-provider ./node_modules/next/dist/bin/next start",
     "lint": "eslint",
     "test:e2e": "playwright test",

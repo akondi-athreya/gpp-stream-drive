@@ -202,6 +202,34 @@ npm run dev
 
 Open `http://localhost:3000`.
 
+### Deploy on Render
+
+Use a **Web Service** (not a Static Site), because this app depends on Next.js server route handlers and SMB network access.
+
+Render settings:
+
+```text
+Build Command: npm ci && npm run build
+Start Command: npm run start
+```
+
+Required Render environment variables:
+
+```text
+SMB_HOST=<reachable-smb-hostname-or-ip>
+SMB_PORT=445
+SMB_SHARE=<share-name>
+SMB_USERNAME=<username>
+SMB_PASSWORD=<password>
+SMB_DOMAIN=WORKGROUP
+```
+
+Notes:
+
+1. Do not set `NODE_OPTIONS=--openssl-legacy-provider` in Render environment variables. The build must run without it.
+2. This repository's `docker-compose.yml` is for local development only and is not used on Render.
+3. The SMB host must be reachable from Render over the network; `localhost` will not work in cloud deployment.
+
 ### Tests
 
 ```bash
