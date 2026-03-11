@@ -1,8 +1,6 @@
 
-export default function Home() {
-  return (
-    <div>
+import TreeExplorer from "./components/TreeExplorer";
 
-    </div>
-  );
+export default function Home() {
+  return <TreeExplorer />;
 }

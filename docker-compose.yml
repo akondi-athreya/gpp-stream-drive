@@ -11,6 +11,13 @@ services:
       -u "${SMB_USERNAME:-user};${SMB_PASSWORD:-pass}"
       -s "${SMB_SHARE:-share};/mount;yes;no;no;${SMB_USERNAME:-user}"
       -g "ntlm auth = yes"
+      -g "smb passwd sync = no"
+      -g "min protocol = SMB2"
+      -g "acl allow execute always = yes"
+      -g "delete readonly = yes"
+      -g "force directory mode = 0777"
+      -g "force create mode = 0666"
+      -g "force user = root"
       -p
     healthcheck:
       test:
