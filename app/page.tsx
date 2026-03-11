@@ -1,6 +1,6 @@
 
-import TreeExplorer from "./components/TreeExplorer";
+import FileBrowserShell from "./components/FileBrowserShell";
 
 export default function Home() {
-  return <TreeExplorer />;
+  return <FileBrowserShell />;
 }

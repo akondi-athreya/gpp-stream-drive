@@ -6,7 +6,11 @@
     "dev": "node --openssl-legacy-provider ./node_modules/next/dist/bin/next dev",
     "build": "node --openssl-legacy-provider ./node_modules/next/dist/bin/next build",
     "start": "node --openssl-legacy-provider ./node_modules/next/dist/bin/next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:e2e": "playwright test",
+    "test:e2e:reuse": "PLAYWRIGHT_SKIP_WEBSERVER=1 playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:headed": "playwright test --headed"
   },
   "dependencies": {
     "@marsaud/smb2": "^0.18.0",
@@ -16,6 +20,7 @@
     "react-dom": "19.2.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.58.2",
     "@tailwindcss/postcss": "^4",
     "@types/archiver": "^7.0.0",
     "@types/node": "^20",
